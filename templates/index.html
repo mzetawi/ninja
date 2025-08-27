@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ninja Gold</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container py-5">
+    <h1 class="mb-4">Ninja Gold</h1>
+    <div class="row g-4 mb-4">
+      <div class="col-12">
+        <div class="card shadow-sm">
+          <div class="card-body d-flex justify-content-between align-items-center">
+            <h5 class="m-0">Your Gold</h5>
+            <span class="badge text-bg-primary fs-5 px-3 py-2">{{ gold }}</span>
+            <form action="{{ url_for('process_money') }}" method="post" class="ms-auto">
+              <input type="hidden" name="building" value="reset">
+              <button class="btn btn-outline-danger btn-sm">Reset</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Farm</h5>
+            <p class="text-muted">earns 10–20 gold</p>
+            <form action="{{ url_for('process_money') }}" method="post" class="mt-auto">
+              <input type="hidden" name="building" value="farm">
+              <button class="btn btn-success w-100">Find Gold!</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Cave</h5>
+            <p class="text-muted">earns 5–10 gold</p>
+            <form action="{{ url_for('process_money') }}" method="post" class="mt-auto">
+              <input type="hidden" name="building" value="cave">
+              <button class="btn btn-success w-100">Find Gold!</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">House</h5>
+            <p class="text-muted">earns 2–5 gold</p>
+            <form action="{{ url_for('process_money') }}" method="post" class="mt-auto">
+              <input type="hidden" name="building" value="house">
+              <button class="btn btn-success w-100">Find Gold!</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Casino</h5>
+            <p class="text-muted">earns/loses 0–50 gold</p>
+            <form action="{{ url_for('process_money') }}" method="post" class="mt-auto">
+              <input type="hidden" name="building" value="casino">
+              <button class="btn btn-warning w-100">Try Luck!</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header">Activities</div>
+      <div class="card-body">
+        <ul class="list-group list-group-flush">
+          {% for item in log %}
+          <li class="list-group-item {% if item.type == 'gain' %}text-success{% else %}text-danger{% endif %}">{{ item.text }}</li>
+          {% else %}
+          <li class="list-group-item text-muted">No activity yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
